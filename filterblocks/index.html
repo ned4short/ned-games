@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script async src="https://nedtraffic.replit.app/api/tracker.js" data-site="a083da2c-3864-4326-9551-e8ba31e98a28"></script>
+  <title>Filter Blocks – Free Falling Block Puzzle Game | Ned Games</title>
+  <meta name="description" content="Play Filter Blocks free in your browser. A falling block puzzle where every piece is an AC filter, from 1x1 up to 3x3. Stack them, fill rows and clear lines. Works on phones and computers. No download, no sign-up.">
+  <link rel="canonical" href="https://games.nedwebservices.com/filterblocks/">
+  <meta name="theme-color" content="#0f1130">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ned Games">
+  <meta property="og:title" content="Filter Blocks – Free Falling Block Puzzle Game">
+  <meta property="og:description" content="Every falling block is an AC filter. Stack them, fill the rows and clear lines before the warehouse fills up.">
+  <meta property="og:url" content="https://games.nedwebservices.com/filterblocks/">
+  <meta property="og:image" content="https://games.nedwebservices.com/filterblocks/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Filter Blocks – Free Falling Block Puzzle Game">
+  <meta name="twitter:description" content="Every falling block is an AC filter. Stack them, fill the rows and clear lines.">
+  <meta name="twitter:image" content="https://games.nedwebservices.com/filterblocks/og-image.png">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=VT323&display=swap">
+  <link rel="stylesheet" href="style.css?v=1">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"VideoGame","name":"Filter Blocks","url":"https://games.nedwebservices.com/filterblocks/","description":"Free falling block puzzle game where every piece is a rectangular AC filter, from 1x1 to 3x3. Fill rows to clear lines.","genre":["Puzzle","Arcade"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","image":"https://games.nedwebservices.com/filterblocks/og-image.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Ned Games","url":"https://games.nedwebservices.com/"}}
+  </script>
+</head>
+<body>
+  <header class="site-header wrap">
+    <p class="kicker"><a href="/">« NED GAMES</a> · PUZZLE</p>
+    <h1>FILTER BLOCKS</h1>
+    <p class="tagline">Stack the filters. Fill the rows. Clear the lines.</p>
+  </header>
+
+  <main class="wrap">
+    <section class="game" aria-label="Game">
+      <div class="play-row">
+        <div class="stage" id="stage">
+          <canvas id="canvas" aria-label="Filter Blocks board. Move and turn the falling filter, then drop it into place."></canvas>
+
+          <div class="overlay" id="startOverlay">
+            <h2>FILTER BLOCKS</h2>
+            <p>Filters of every size are falling. Fill a whole row to ship it out.</p>
+            <p class="keys-hint"><span class="desk-only">← → move · ↑ turn · ↓ faster · Space drop · P pause</span><span class="touch-only">Tap to turn · swipe to move · swipe down to drop</span></p>
+            <button class="btn primary" id="startBtn" type="button">▶ START</button>
+          </div>
+
+          <div class="overlay" id="pauseOverlay" hidden>
+            <h2>PAUSED</h2>
+            <button class="btn primary" id="resumeBtn" type="button">▶ RESUME</button>
+          </div>
+
+          <div class="overlay" id="overOverlay" hidden>
+            <h2>STACKED UP!</h2>
+            <div class="big-score" id="finalScore">0</div>
+            <div class="best-line" id="bestLine">BEST: 0</div>
+            <p class="filter-msg">Need a filter that actually fits? We carry every size. <a href="https://www.nedairfilters.com" target="_blank" rel="noopener">Get AC filters ↗</a></p>
+            <button class="btn primary" id="againBtn" type="button">↻ PLAY AGAIN</button>
+          </div>
+        </div>
+
+        <aside class="side" aria-label="Game info">
+          <div class="panel"><span class="lbl">NEXT</span><canvas id="nextCanvas" width="144" height="144" aria-label="Next filter"></canvas></div>
+          <div class="panel"><span class="lbl">SCORE</span><b id="score">0</b></div>
+          <div class="panel"><span class="lbl">LINES</span><b id="lines">0</b></div>
+          <div class="panel"><span class="lbl">LEVEL</span><b id="level">1</b></div>
+          <div class="panel"><span class="lbl">BEST</span><b id="best">0</b></div>
+        </aside>
+      </div>
+
+      <div class="touch-pad" role="group" aria-label="Touch controls">
+        <button type="button" data-act="left" aria-label="Move left">◀</button>
+        <button type="button" data-act="right" aria-label="Move right">▶</button>
+        <button type="button" class="rot" data-act="rotate" aria-label="Turn">⟳</button>
+        <button type="button" data-act="soft" aria-label="Move down">▼</button>
+        <button type="button" data-act="hard" aria-label="Drop">⤓</button>
+      </div>
+
+      <div class="controls" role="toolbar" aria-label="Game controls">
+        <button class="btn" id="pauseBtn" type="button">❚❚ Pause</button>
+        <button class="btn" id="soundBtn" type="button" aria-pressed="false">🔇 Sound off</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+
+      <div class="site-buttons" role="group" aria-label="More">
+        <a class="btn" href="https://www.nedairfilters.com/games">🎮 Ned Games</a>
+        <a class="btn" href="https://www.nedairfilters.com/product/tipsanddonations/61">❤️ Donate</a>
+        <button class="btn" id="shareBtn" type="button">↗ Share</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p><a href="how-to-play.html">How to play</a> · <a href="about.html">About</a> · <a href="/privacy.html">Privacy</a> · <a href="/">All games</a></p>
+    <p>© 2026 Ned Games</p>
+  </footer>
+  <div data-ned-ads></div>
+  <script async src="https://ads.nedwebservices.com/widget.js"></script>
+
+  <script src="game.js?v=1"></script>
+</body>
+</html>
