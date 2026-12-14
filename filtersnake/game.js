@@ -2,9 +2,9 @@
 (function () {
   "use strict";
 
-  var COLS = 18, ROWS = 18, CELL = 20, TOP = 30;   // logical board: 360 x 390
+  var COLS = 15, ROWS = 15, CELL = 24, TOP = 30;   // logical board: 360 x 390
   var W = COLS * CELL, H = ROWS * CELL + TOP;
-  var PX = 4;                                       // one LCD "pixel" (5x5 per cell)
+  var PX = 2.4;                                     // one LCD "pixel" (9x9 per cell)
   var SPEEDS = [{ name: "SLOW", ms: 150, mult: 1 }, { name: "NORMAL", ms: 110, mult: 2 }, { name: "FAST", ms: 78, mult: 3 }];
   var LCD_BG = "#c7d3a0", LCD_GHOST = "#c0cc97", LCD_INK = "#2b3a1f";
   var BEST_KEY = "ng_filtersnake_best", MUTE_KEY = "ng_muted", OPT_KEY = "ng_filtersnake_opts";
@@ -49,20 +49,84 @@
   el.soundBtn.addEventListener("click", function () { muted = !muted; save(MUTE_KEY, muted ? "1" : "0"); renderSound(); sfx.eat(); });
   renderSound();
 
-  // ---------- sprites (5x5, "1" = dark pixel) ----------
-  var SPR = {
-    body:  ["11111", "10101", "10101", "10101", "11111"],
-    full:  ["11111", "11111", "11011", "11111", "11111"],
-    dust:  ["01010", "10101", "01110", "10101", "01010"],
-    dust2: ["10101", "01110", "11011", "01110", "10101"],
-    pollen:["00100", "01110", "11111", "01110", "00100"],
-    pollen2:["10101", "01110", "11011", "01110", "10101"]
-  };
-  // head facing right; rotated for other directions. Mouth open/closed.
-  var HEAD_OPEN = ["11110", "10101", "10100", "10101", "11110"];
-  var HEAD_SHUT = ["11110", "10101", "10111", "10101", "11110"];
+  // ---------- sprites ----------
+  // Sprites are 9x9; "#" = dark LCD pixel.
+  var DUST_A = [
+    "..#.#.#..",
+    ".#######.",
+    "#########",
+    "##.###.##",
+    "##.###.##",
+    "#########",
+    ".#######.",
+    "#.#####.#",
+    "..#.#.#.."];
+  var DUST_B = [
+    ".#.#.#.#.",
+    "#.#####.#",
+    ".#######.",
+    "##.###.##",
+    "##.###.##",
+    "#########",
+    "#########",
+    ".#######.",
+    "#.#.#.#.#"];
+  var POLLEN_A = [
+    "....#....",
+    ".#..#..#.",
+    "..#####..",
+    "..#...#..",
+    "###...###",
+    "..#...#..",
+    "..#####..",
+    ".#..#..#.",
+    "....#...."];
+  var POLLEN_B = [
+    "#...#...#",
+    ".#.###.#.",
+    "..#####..",
+    ".##...##.",
+    "###...###",
+    ".##...##.",
+    "..#####..",
+    ".#.###.#.",
+    "#...#...#"];
+  // A little pleated filter: thick cardboard frame with pleats. Dirty = it just swallowed dust.
+  var BODY = [
+    "#########",
+    "#########",
+    "#.#.#.#.#",
+    "#.#.#.#.#",
+    "#.#.#.#.#",
+    "#.#.#.#.#",
+    "#.#.#.#.#",
+    "#########",
+    "#########"];
+  var BODY_DIRTY = [
+    "#########",
+    "#########",
+    "#.###.#.#",
+    "###.#####",
+    "#.#####.#",
+    "####.##.#",
+    "#.#.###.#",
+    "#########",
+    "#########"];
+  // Head: a filter with a face, facing right. Pleats at the back, eyes and a mouth at the front.
+  var HEAD_OPEN = [
+    "########.",
+    "#.#.....#",
+    "#.#..##.#",
+    "#.#..##..",
+    "#.#......",
+    "#.#..##..",
+    "#.#..##.#",
+    "#.#.....#",
+    "########."];
+  var HEAD_SHUT = HEAD_OPEN.slice();
+  HEAD_SHUT[3] = "#.#..##.#"; HEAD_SHUT[4] = "#.#.....#"; HEAD_SHUT[5] = "#.#..##.#";
   function rotate(rows, dir) {
-    var n = 5, out = [], r, c, g = rows.map(function (s) { return s.split(""); });
+    var n = rows.length, out = [], r, c, g = rows.map(function (s) { return s.split(""); });
     for (r = 0; r < n; r++) { out.push([]); for (c = 0; c < n; c++) {
       var v;
       if (dir === "right") v = g[r][c];
@@ -73,6 +137,9 @@
     } }
     return out.map(function (a) { return a.join(""); });
   }
+  var BODY_V = rotate(BODY, "down"), BODY_DIRTY_V = rotate(BODY_DIRTY, "down");
+  var HEADS = {};
+  ["right", "left", "up", "down"].forEach(function (d) { HEADS[d] = { open: rotate(HEAD_OPEN, d), shut: rotate(HEAD_SHUT, d) }; });
 
   // ---------- sizing ----------
   var scale = 1;
@@ -90,7 +157,7 @@
   var OPP = { up: "down", down: "up", left: "right", right: "left" };
 
   function reset() {
-    var cx = 6, cy = 9;
+    var cx = 5, cy = 7;
     snake = [];
     for (var i = 0; i < 4; i++) snake.push({ x: cx - i, y: cy, full: false });
     dir = "right"; queue = []; grow = 0; bonus = null; eatenCount = 0; score = 0; acc = 0; tickCount = 0; mouth = 0; flash = 0;
@@ -253,17 +320,12 @@
   });
 
   // ---------- drawing ----------
-  function sprite(rows, cx, cy, color) {
-    ctx.fillStyle = color || LCD_INK;
-    var ox = cx * CELL + 1, oy = TOP + cy * CELL + 1;
-    for (var r = 0; r < 5; r++) for (var c = 0; c < 5; c++)
-      if (rows[r].charAt(c) === "1") ctx.fillRect(ox + c * PX, oy + r * PX, PX - 0.6, PX - 0.6);
-  }
   function spriteAt(rows, ox, oy) {
     ctx.fillStyle = LCD_INK;
-    for (var r = 0; r < 5; r++) for (var c = 0; c < 5; c++)
-      if (rows[r].charAt(c) === "1") ctx.fillRect(ox + c * PX, oy + r * PX, PX - 0.6, PX - 0.6);
+    for (var r = 0; r < rows.length; r++) for (var c = 0; c < rows[r].length; c++)
+      if (rows[r].charAt(c) === "#") ctx.fillRect(ox + c * PX, oy + r * PX, PX - 0.35, PX - 0.35);
   }
+  function sprite(rows, cx, cy) { spriteAt(rows, cx * CELL + 1.2, TOP + cy * CELL + 1.2); }
   function digits(text, x, y, size, align) {
     ctx.fillStyle = LCD_INK; ctx.font = size + "px VT323, monospace"; ctx.textAlign = align || "left"; ctx.textBaseline = "alphabetic";
     ctx.fillText(text, x, y);
@@ -275,9 +337,9 @@
     ctx.fillStyle = LCD_BG; ctx.fillRect(0, 0, W, H);
     // faint LCD pixel grid
     ctx.fillStyle = LCD_GHOST;
-    for (var y = 0; y < ROWS; y++) for (var x = 0; x < COLS; x++) ctx.fillRect(x * CELL + 1, TOP + y * CELL + 1, CELL - 2.6, CELL - 2.6);
+    for (var y = 0; y < ROWS; y++) for (var x = 0; x < COLS; x++) ctx.fillRect(x * CELL + 1, TOP + y * CELL + 1, CELL - 2.4, CELL - 2.4);
     ctx.fillStyle = LCD_BG;
-    for (y = 0; y < ROWS; y++) for (x = 0; x < COLS; x++) ctx.fillRect(x * CELL + 2.2, TOP + y * CELL + 2.2, CELL - 4.6, CELL - 4.6);
+    for (y = 0; y < ROWS; y++) for (x = 0; x < COLS; x++) ctx.fillRect(x * CELL + 2.1, TOP + y * CELL + 2.1, CELL - 4.6, CELL - 4.6);
 
     // top bar
     var s = String(score); while (s.length < 4) s = "0" + s;
@@ -288,7 +350,7 @@
       ctx.fillStyle = LCD_INK;
       var w = Math.max(0, bonus.life / 40) * 70;
       ctx.fillRect(W - 8 - 70, 11, 70, 2); ctx.fillRect(W - 8 - 70, 17, w, 6);
-      spriteAt(SPR.pollen, W - 8 - 70 - 26, 5);
+      spriteAt(POLLEN_A, W - 8 - 70 - 28, 4);
     } else {
       digits("LEN " + (snake ? snake.length : 4), W - 8, 23, 22, "right");
     }
@@ -297,15 +359,18 @@
 
     if (!snake) return;
     var blinkOn = Math.floor(clock * 4) % 2 === 0;
-    if (food) sprite(blinkOn ? SPR.dust : SPR.dust2, food.x, food.y);
-    if (bonus && (bonus.life > 12 || blinkOn)) sprite(Math.floor(clock * 6) % 2 ? SPR.pollen : SPR.pollen2, bonus.x, bonus.y);
+    if (food) sprite(blinkOn ? DUST_A : DUST_B, food.x, food.y);
+    if (bonus && (bonus.life > 12 || blinkOn)) sprite(Math.floor(clock * 6) % 2 ? POLLEN_A : POLLEN_B, bonus.x, bonus.y);
 
     var dead = state === "over";
     var showSnake = !dead || Math.floor((performance.now() - deadAt) / 180) % 2 === 0 || performance.now() - deadAt > 1100;
     if (showSnake) {
-      for (var i = snake.length - 1; i >= 1; i--) sprite(snake[i].full ? SPR.full : SPR.body, snake[i].x, snake[i].y);
+      for (var i = snake.length - 1; i >= 1; i--) {
+        var seg = snake[i], horiz = snake[i - 1].y === seg.y;
+        sprite(seg.full ? (horiz ? BODY_DIRTY : BODY_DIRTY_V) : (horiz ? BODY : BODY_V), seg.x, seg.y);
+      }
       var head = snake[0];
-      sprite(rotate(mouth > 0 ? HEAD_SHUT : HEAD_OPEN, dir), head.x, head.y);
+      sprite(mouth > 0 ? HEADS[dir].shut : HEADS[dir].open, head.x, head.y);
     }
     if (flash > 0) { ctx.fillStyle = "rgba(43,58,31,0.12)"; ctx.fillRect(0, TOP, W, H - TOP); }
   }
