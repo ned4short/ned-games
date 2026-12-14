@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0f">
+<meta name="description" content="Free number memory game: match numbers to their names in English, Spanish, French, German, Japanese, Swahili and Arabic. Installs as an app and plays offline.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NumoLingo">
+<link rel="canonical" href="https://games.nedwebservices.com/numolingo/">
+<meta property="og:url" content="https://games.nedwebservices.com/numolingo/">
+<meta property="og:title" content="NumoLingo – Learn Numbers in Japanese, Swahili, Arabic &amp; More | Free Memory Game">
+<meta property="og:description" content="Free number memory game: match numbers to their names in English, Spanish, French, German, Japanese, Swahili and Arabic. Installs as an app and plays offline.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NumoLingo – Learn Numbers in Japanese, Swahili, Arabic &amp; More | Free Memory Game">
+<meta name="twitter:description" content="Free number memory game: match numbers to their names in English, Spanish, French, German, Japanese, Swahili and Arabic. Installs as an app and plays offline.">
+<meta name="google-site-verification" content="Tdfhjhjzl4OcXG6rWMlk6G2D4CYgs3h9D74ipMml3mw" />
+<meta name="google-adsense-account" content="ca-pub-4906768816100309">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3VHF02LCKP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-3VHF02LCKP');
+</script>
+<script async src="https://nedtraffic.replit.app/api/tracker.js" data-site="5a400b0b-7733-48e5-8810-0c3d64e833b1"></script>
+<title>NumoLingo – Learn Numbers in Japanese, Swahili, Arabic &amp; More | Free Memory Game</title>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"NumoLingo","url":"https://games.nedwebservices.com/numolingo/","description":"Free number memory game for learning to count in English, Spanish, French, German, Japanese, Swahili and Arabic. Installable and playable offline.","genre":["Memory","Educational"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","inLanguage":["en","es","fr","de","ja","sw","ar"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Ned Web Services","url":"https://www.nedwebservices.com"},"publisher":{"@type":"Organization","name":"NED Air Filters","url":"https://www.nedairfilters.com"}}
+</script>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0f;--bg2:#13131c;--bg3:#1c1c2a;
+  --border:rgba(255,255,255,0.08);--border-bright:rgba(255,255,255,0.18);
+  --text:#f0eff8;--text2:#8a8a9f;
+  --accent:#6c63ff;--accent2:#ff6b9d;--accent3:#00d4aa;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+}
+html,body{height:100%;overflow-x:hidden}
+body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:var(--safe-bottom)}
+
+/* ── Install Banner ── */
+#install-banner{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 16px 10px 14px;
+  background:var(--bg2);border-bottom:1px solid var(--border);
+  position:relative;
+}
+#install-banner.hidden{display:none}
+.ib-icon{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.ib-text{flex:1;min-width:0}
+.ib-title{font-size:13px;font-weight:700;color:var(--text);line-height:1.2}
+.ib-sub{font-size:11px;color:var(--text2);margin-top:1px}
+.ib-action{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#fff;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:700;padding:7px 14px;border-radius:8px;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.ib-action.open{background:var(--accent3);color:#0a0a0f}
+.ib-close{background:none;border:none;color:var(--text2);font-size:18px;line-height:1;cursor:pointer;padding:4px;margin-left:4px;flex-shrink:0;border-radius:4px}
+.ib-close:hover{color:var(--text)}
+
+/* ── Header ── */
+.header{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:0;z-index:100}
+.logo{font-size:clamp(1.1rem,4vw,1.4rem);font-weight:700;letter-spacing:-0.02em}
+.logo span{color:var(--accent)}.logo em{color:var(--accent2);font-style:normal}
+.tagline{font-family:'DM Mono',monospace;font-size:clamp(0.55rem,2vw,0.7rem);color:var(--text2);letter-spacing:0.1em;text-transform:uppercase}
+.header-right{display:flex;align-items:center;gap:8px}
+
+/* ── Timer ── */
+.timer-ring{width:36px;height:36px;position:relative;flex-shrink:0}
+.timer-ring svg{transform:rotate(-90deg)}
+.timer-track{fill:none;stroke:var(--bg3);stroke-width:3}
+.timer-fill{fill:none;stroke:var(--accent3);stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset 1s linear,stroke 0.3s}
+.timer-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:0.65rem;font-weight:500;color:var(--text)}
+
+/* ── Buttons ── */
+.pill-btn{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#fff;font-family:'Space Grotesk',sans-serif;font-size:0.8rem;font-weight:700;padding:8px 14px;border-radius:8px;cursor:pointer;transition:opacity 0.15s,transform 0.1s;white-space:nowrap}
+.pill-btn:hover{opacity:0.88;transform:translateY(-1px)}.pill-btn:active{transform:scale(0.97)}
+.ghost-btn{background:var(--bg3);border:1px solid var(--border);color:var(--text2);font-family:'Space Grotesk',sans-serif;font-size:0.75rem;padding:7px 12px;border-radius:8px;cursor:pointer;transition:all 0.15s}
+.ghost-btn:hover{border-color:var(--border-bright);color:var(--text)}
+
+/* ── Progress ── */
+.progress-bar{height:2px;background:var(--bg3)}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width 0.4s ease;width:0%}
+
+/* ── Stats bar ── */
+.stats-bar{display:flex;gap:0;background:var(--bg2);border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
+.stats-bar::-webkit-scrollbar{display:none}
+.stat{display:flex;flex-direction:column;align-items:center;padding:8px 14px;flex:1;min-width:60px}
+.stat-label{font-family:'DM Mono',monospace;font-size:0.55rem;color:var(--text2);text-transform:uppercase;letter-spacing:0.08em}
+.stat-value{font-size:1rem;font-weight:700;color:var(--text);font-family:'DM Mono',monospace;margin-top:1px}
+.stat-value.teal{color:var(--accent3)}.stat-value.pink{color:var(--accent2)}
+.stat-divider{width:1px;background:var(--border);align-self:stretch;flex-shrink:0}
+
+/* ── Controls ── */
+.controls{padding:12px 16px 4px;display:flex;flex-direction:column;gap:8px}
+.ctrl-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ctrl-label{font-family:'DM Mono',monospace;font-size:0.6rem;color:var(--text2);text-transform:uppercase;letter-spacing:0.08em;min-width:60px}
+.lang-btn{background:var(--bg3);border:1px solid var(--border);color:var(--text2);font-family:'Space Grotesk',sans-serif;font-size:0.72rem;padding:5px 10px;border-radius:999px;cursor:pointer;transition:all 0.15s}
+.lang-btn:hover{border-color:var(--border-bright);color:var(--text)}
+.lang-btn.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:500}
+.diff-btn{background:var(--bg3);border:1px solid var(--border);color:var(--text2);font-family:'Space Grotesk',sans-serif;font-size:0.72rem;padding:5px 10px;border-radius:6px;cursor:pointer;transition:all 0.15s}
+.diff-btn:hover{border-color:var(--border-bright);color:var(--text)}
+.diff-btn.active{border-color:var(--accent2);color:var(--accent2);font-weight:500}
+
+/* ── Card Grid ──
+   --avail-h = 100dvh minus all fixed chrome:
+     install banner (~52px, hidden when dismissed),
+     header (~60px), progress (2px), stats bar (~52px),
+     controls (~70px), footer (~44px) = ~280px total chrome.
+   We use CSS custom property set inline by JS for accuracy,
+   with a safe fallback of calc(100dvh - 290px).
+*/
+:root{--avail-h:calc(100dvh - 290px)}
+
+.game-area{
+  padding:10px 12px 10px;
+  display:flex;justify-content:center;align-items:flex-start;
+  /* leave room for fixed footer */
+  padding-bottom:54px;
+}
+.card-grid{display:grid;gap:8px;width:100%;max-width:700px;margin:0 auto}
+
+/* Easy: 2 cols x 3 rows — card height = avail / 3 rows */
+.grid-easy{grid-template-columns:repeat(2,1fr)}
+.grid-easy .card{height:clamp(90px,calc((var(--avail-h) - 16px) / 3),220px)}
+
+/* Medium: 3 cols x 4 rows — card height = avail / 4 rows */
+.grid-medium{grid-template-columns:repeat(3,1fr)}
+.grid-medium .card{height:clamp(80px,calc((var(--avail-h) - 24px) / 4),180px)}
+
+/* Hard: 4 cols x 4 rows — card height = avail / 4 rows */
+.grid-hard{grid-template-columns:repeat(4,1fr)}
+.grid-hard .card{height:clamp(70px,calc((var(--avail-h) - 24px) / 4),160px)}
+
+.card{cursor:pointer;perspective:800px}
+.card-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 0.4s cubic-bezier(0.4,0,0.2,1)}
+.card.flipped .card-inner,.card.matched .card-inner{transform:rotateY(180deg)}
+.card-face{position:absolute;inset:0;border-radius:10px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.card-back-face{background:var(--bg3);border:1px solid var(--border);flex-direction:column;gap:4px;transition:border-color 0.15s}
+.card:hover .card-back-face{border-color:var(--border-bright)}
+.card-dot{width:7px;height:7px;border-radius:50%;background:var(--border-bright)}
+.card-front-face{background:var(--bg2);border:1px solid var(--border-bright);transform:rotateY(180deg);flex-direction:column;gap:4px;padding:8px;text-align:center}
+.card.matched .card-front-face{border-color:var(--accent3);background:rgba(0,212,170,0.08)}
+.card-number{font-family:'DM Mono',monospace;font-size:clamp(1.4rem,5vh,3rem);font-weight:500;color:var(--accent);line-height:1}
+.card-word{font-size:clamp(0.9rem,2.5vh,1.6rem);font-weight:500;color:var(--text);line-height:1.2}
+.card-lang-tag{font-family:'DM Mono',monospace;font-size:clamp(0.5rem,1vh,0.7rem);color:var(--text2);text-transform:uppercase;letter-spacing:0.1em}
+
+@keyframes shake{0%,100%{transform:rotateY(180deg) translateX(0)}25%{transform:rotateY(180deg) translateX(-5px)}75%{transform:rotateY(180deg) translateX(5px)}}
+.card.wrong .card-inner{animation:shake 0.3s ease}
+.card.wrong .card-front-face{border-color:var(--accent2);background:rgba(255,107,157,0.08)}
+@keyframes matchPop{0%{transform:rotateY(180deg) scale(1)}40%{transform:rotateY(180deg) scale(1.06)}100%{transform:rotateY(180deg) scale(1)}}
+.card.matched .card-inner{animation:matchPop 0.35s ease}
+
+/* ── Overlay ── */
+.overlay{position:fixed;inset:0;background:rgba(10,10,15,0.9);display:flex;align-items:center;justify-content:center;z-index:200;padding:20px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.overlay.hidden{display:none}
+.ov-card{background:var(--bg2);border:1px solid var(--border-bright);border-radius:18px;padding:28px 24px 22px;max-width:400px;width:100%;text-align:center;max-height:90vh;overflow-y:auto}
+.ov-emoji{font-size:2.8rem;display:block;margin-bottom:10px}
+.ov-title{font-size:clamp(1.2rem,5vw,1.6rem);font-weight:700;margin-bottom:6px}
+.ov-sub{color:var(--text2);font-size:0.85rem;margin-bottom:18px;line-height:1.55}
+.ov-stats{display:flex;gap:10px;justify-content:center;margin-bottom:18px;flex-wrap:wrap}
+.ov-stat{background:var(--bg3);border-radius:8px;padding:10px 16px}
+.ov-stat-v{font-size:1.3rem;font-weight:700;font-family:'DM Mono',monospace;color:var(--accent3)}
+.ov-stat-l{font-size:0.6rem;color:var(--text2);text-transform:uppercase;letter-spacing:0.08em;font-family:'DM Mono',monospace}
+
+/* Name input */
+.name-row{display:flex;gap:8px;margin-bottom:16px}
+.name-input{flex:1;background:var(--bg3);border:1px solid var(--border-bright);color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:0.9rem;padding:9px 12px;border-radius:8px;outline:none;min-width:0}
+.name-input::placeholder{color:var(--text2)}
+.name-input:focus{border-color:var(--accent)}
+.save-btn{background:var(--accent3);border:none;color:#0a0a0f;font-family:'Space Grotesk',sans-serif;font-size:0.8rem;font-weight:700;padding:9px 14px;border-radius:8px;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.save-btn:disabled{opacity:0.4;cursor:default}
+
+/* Leaderboard */
+.tab-row{display:flex;border-radius:8px;overflow:hidden;border:1px solid var(--border);margin-bottom:12px}
+.tab-btn{flex:1;background:transparent;border:none;color:var(--text2);font-family:'Space Grotesk',sans-serif;font-size:0.78rem;padding:8px;cursor:pointer;transition:all 0.15s}
+.tab-btn.active{background:var(--bg3);color:var(--text);font-weight:500}
+.lb-title{font-family:'DM Mono',monospace;font-size:0.6rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--text2);margin-bottom:8px;text-align:center}
+.lb-row{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;margin-bottom:4px;background:var(--bg3)}
+.lb-row.highlight{background:rgba(108,99,255,0.18);border:1px solid rgba(108,99,255,0.4)}
+.lb-rank{font-family:'DM Mono',monospace;font-size:0.9rem;min-width:22px;text-align:center}
+.lb-name{flex:1;font-size:0.82rem;font-weight:500;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.lb-meta{font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--text2);white-space:nowrap}
+.lb-score{font-family:'DM Mono',monospace;font-size:0.9rem;font-weight:700;color:var(--accent3);min-width:42px;text-align:right}
+.lb-empty{text-align:center;color:var(--text2);font-size:0.8rem;padding:12px 0}
+.lb-section{margin-bottom:16px}
+
+.btn-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+
+/* ── Ad Overlay ── */
+#ad-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.88);display:flex;align-items:center;justify-content:center;z-index:500;cursor:pointer;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#ad-overlay.hidden{display:none}
+.ad-box{position:relative;max-width:min(90vw,420px);width:100%;user-select:none}
+.ad-img{width:100%;border-radius:14px;display:block;box-shadow:0 8px 40px rgba(0,0,0,0.6)}
+.ad-badge{position:absolute;top:10px;right:10px;background:rgba(0,0,0,0.75);color:#fff;font-family:'DM Mono',monospace;font-size:0.75rem;font-weight:700;padding:5px 10px;border-radius:999px;line-height:1;pointer-events:none}
+.ad-label{text-align:center;margin-top:8px;font-size:0.65rem;color:rgba(255,255,255,0.4);font-family:'DM Mono',monospace;letter-spacing:0.08em;text-transform:uppercase}
+
+/* ── Footer ── */
+.footer{position:fixed;bottom:0;left:0;right:0;padding:10px 16px calc(10px + var(--safe-bottom));background:var(--bg);border-top:1px solid var(--border);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;z-index:300}
+.footer a{color:var(--text2);font-size:0.7rem;text-decoration:none}
+.footer a{white-space:nowrap}
+.footer a:hover{color:var(--text)}
+.footer-sep{color:var(--border-bright);font-size:0.6rem}
+.game-intro{max-width:700px;margin:0 auto;padding:0 16px calc(110px + var(--safe-bottom));color:var(--text2);font-size:0.78rem;line-height:1.65}
+.game-intro h1{font-size:0.95rem;font-weight:500;color:var(--text);margin-bottom:8px}
+.game-intro p+p{margin-top:8px}
+.game-intro a{color:var(--accent3);text-underline-offset:3px}
+</style>
+</head>
+<body>
+
+<!-- Install Banner -->
+<div id="install-banner">
+  <div class="ib-icon">🧠</div>
+  <div class="ib-text">
+    <div class="ib-title">NumoLingo</div>
+    <div class="ib-sub" id="ib-sub">Install as app — plays offline, no app store needed</div>
+  </div>
+  <button class="ib-action" id="ib-action-btn" onclick="handleInstallAction()">Download App</button>
+  <button class="ib-close" id="ib-close-btn" onclick="dismissBanner()" aria-label="Dismiss">✕</button>
+</div>
+
+<!-- Header -->
+<div class="header">
+  <div>
+    <div class="logo"><span>N</span><em>E</em>D — <span>Numo</span><em>Lingo</em></div>
+    <div class="tagline">Number · Language · Memory</div>
+  </div>
+  <div class="header-right">
+    <div class="timer-ring">
+      <svg viewBox="0 0 36 36" width="36" height="36">
+        <circle class="timer-track" cx="18" cy="18" r="15"/>
+        <circle class="timer-fill" id="timerArc" cx="18" cy="18" r="15" stroke-dasharray="94.2" stroke-dashoffset="0"/>
+      </svg>
+      <div class="timer-text" id="timerText">–</div>
+    </div>
+    <button class="ghost-btn" onclick="resetGame()" id="resetBtn" style="display:none">↺ Reset</button>
+    <button class="ghost-btn" onclick="openLeaderboard()" id="lbBtn" style="display:none">🏆</button>
+  </div>
+</div>
+
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+<!-- Stats bar -->
+<div class="stats-bar">
+  <div class="stat"><div class="stat-label">Score</div><div class="stat-value teal" id="scoreVal">0</div></div>
+  <div class="stat-divider"></div>
+  <div class="stat"><div class="stat-label">Moves</div><div class="stat-value" id="movesVal">0</div></div>
+  <div class="stat-divider"></div>
+  <div class="stat"><div class="stat-label">Matches</div><div class="stat-value" id="matchesVal">0/0</div></div>
+  <div class="stat-divider"></div>
+  <div class="stat"><div class="stat-label">Streak</div><div class="stat-value pink" id="streakVal">0</div></div>
+</div>
+
+<!-- Controls -->
+<div class="controls">
+  <div class="ctrl-row">
+    <span class="ctrl-label">Language</span>
+    <button class="lang-btn active" data-lang="english" onclick="setLang(this)">🇺🇸 English</button>
+    <button class="lang-btn" data-lang="spanish" onclick="setLang(this)">🇪🇸 Spanish</button>
+    <button class="lang-btn" data-lang="french" onclick="setLang(this)">🇫🇷 French</button>
+    <button class="lang-btn" data-lang="german" onclick="setLang(this)">🇩🇪 German</button>
+    <button class="lang-btn" data-lang="japanese" onclick="setLang(this)">🇯🇵 Japanese</button>
+    <button class="lang-btn" data-lang="swahili" onclick="setLang(this)">🌍 Swahili</button>
+    <button class="lang-btn" data-lang="arabic" onclick="setLang(this)">🇸🇦 Arabic</button>
+  </div>
+  <div class="ctrl-row">
+    <span class="ctrl-label">Difficulty</span>
+    <button class="diff-btn active" data-diff="easy" onclick="setDiff(this)">Easy (1–3)</button>
+    <button class="diff-btn" data-diff="medium" onclick="setDiff(this)">Medium (1–6)</button>
+    <button class="diff-btn" data-diff="hard" onclick="setDiff(this)">Hard (1–8)</button>
+  </div>
+</div>
+
+<!-- Overlay -->
+<div class="overlay" id="overlay">
+  <div class="ov-card">
+    <span class="ov-emoji" id="ov-emoji">🧠</span>
+    <div class="ov-title" id="ov-title">NumoLingo</div>
+    <div class="ov-sub" id="ov-sub">Match numbers to their names across languages. Pick a language &amp; difficulty, then start!</div>
+    <div class="ov-stats" id="ov-stats" style="display:none"></div>
+    <div id="save-section" style="display:none">
+      <div class="name-row">
+        <input class="name-input" id="nameInput" maxlength="16" placeholder="Your name…" autocomplete="off"/>
+        <button class="save-btn" id="saveBtn" onclick="saveScore()">Save score</button>
+      </div>
+    </div>
+    <div class="lb-section" id="lb-section" style="display:none">
+      <div class="lb-title" id="lb-title">Top 10 scores</div>
+      <div id="lb-rows"></div>
+    </div>
+    <div class="btn-row">
+      <button class="pill-btn" id="ov-btn" onclick="handleOvBtn()">▶ Start Game</button>
+    </div>
+  </div>
+</div>
+
+<!-- Game -->
+<div class="game-area">
+  <div class="card-grid" id="cardGrid"></div>
+</div>
+
+<!-- Ad Overlay -->
+<div id="ad-overlay" class="hidden" onclick="adClick()">
+  <div class="ad-box">
+    <img class="ad-img" src="ad-levoit.jpg" alt="Advertisement"/>
+    <div class="ad-badge" id="ad-countdown">5</div>
+    <div class="ad-label">Advertisement — tap to learn more</div>
+  </div>
+</div>
+
+<!-- Static game information -->
+<section class="game-intro" aria-labelledby="game-intro-title">
+  <h1 id="game-intro-title">NumoLingo – Free Number Memory Game in 7 Languages</h1>
+  <p>Match numbers to their names in English, Spanish, French, German, Japanese, Swahili and Arabic. Pick Easy, Medium or Hard, flip two cards at a time, and find every pair before the timer runs out. Install NumoLingo on your phone to play offline.</p>
+  <p>Brought to you by <a href="https://www.nedairfilters.com">NED Air Filters</a> — AC filters delivered to your door, with free shipping nationwide.</p>
+</section>
+
+<!-- Footer -->
+<div class="footer">
+  <a href="https://www.nedwebservices.com" target="_blank">nedwebservices.com</a>
+  <span class="footer-sep">·</span>
+  <a href="#" onclick="openLeaderboard();return false;">🏆 Leaderboard</a>
+  <span class="footer-sep">·</span>
+  <a href="https://www.nedairfilters.com/#DINmMu" target="_blank"><span style="color:#f5c518">✉</span> Contact</a>
+  <span class="footer-sep">·</span>
+  <a href="https://www.nedairfilters.com/product/tipsanddonations/61" target="_blank">💛 Donate</a>
+  <span class="footer-sep">·</span>
+  <a href="https://www.nedairfilters.com/games" target="_blank"><span style="color:#f5c518">★</span> Ned Games</a>
+  <span class="footer-sep">·</span>
+  <a href="/numolingo/about">About</a>
+  <span class="footer-sep">·</span>
+  <a href="/numolingo/privacy">Privacy</a>
+  <span class="footer-sep">·</span>
+  <a href="https://www.nedairfilters.com" target="_blank" rel="noopener">NED Air Filters</a>
+</div>
+
+<script>
+// ── Data ──
+const LANGS={
+  english:{name:'English',flag:'🇺🇸',words:['one','two','three','four','five','six','seven','eight']},
+  spanish:{name:'Spanish',flag:'🇪🇸',words:['uno','dos','tres','cuatro','cinco','seis','siete','ocho']},
+  french:{name:'French',flag:'🇫🇷',words:['un','deux','trois','quatre','cinq','six','sept','huit']},
+  german:{name:'German',flag:'🇩🇪',words:['ein','zwei','drei','vier','fünf','sechs','sieben','acht']},
+  japanese:{name:'Japanese',flag:'🇯🇵',words:['いち','に','さん','し','ご','ろく','しち','はち']},
+  swahili:{name:'Swahili',flag:'🌍',words:['moja','mbili','tatu','nne','tano','sita','saba','nane']},
+  arabic:{name:'Arabic',flag:'🇸🇦',words:['واحد','اثنان','ثلاثة','أربعة','خمسة','ستة','سبعة','ثمانية']},
+};
+const DIFFS={easy:3,medium:6,hard:8};
+const TIMES={easy:45,medium:90,hard:120};
+const RANKS=['🥇','🥈','🥉','4','5','6','7','8','9','10'];
+const LS_KEY='numo_lingo_lb_v1';
+const LS_BANNER='numo_banner_dismissed';
+
+// ── State ──
+let lang='english',diff='easy';
+let cards=[],flipped=[],matched=0,moves=0,score=0,streak=0;
+let timer=null,timeLeft=60,totalTime=60,totalPairs=4;
+let canFlip=true,gameActive=false;
+let lastScore=null,scoreSaved=false;
+let deferredInstallPrompt=null,appInstalled=false;
+
+// ── PWA Install ──
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();
+  deferredInstallPrompt=e;
+  updateBanner();
+});
+
+window.addEventListener('appinstalled',()=>{
+  appInstalled=true;
+  deferredInstallPrompt=null;
+  updateBanner();
+});
+
+function isInStandaloneMode(){
+  return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+}
+
+function updateBanner(){
+  const dismissed=localStorage.getItem(LS_BANNER)==='1';
+  const banner=document.getElementById('install-banner');
+  const btn=document.getElementById('ib-action-btn');
+  const sub=document.getElementById('ib-sub');
+
+  // Hide banner if dismissed or already running as app
+  if(dismissed||isInStandaloneMode()){banner.classList.add('hidden');return;}
+
+  banner.classList.remove('hidden');
+
+  if(appInstalled){
+    btn.textContent='Play in App';
+    btn.className='ib-action open';
+    sub.textContent='App installed — tap to open in full screen';
+  } else if(deferredInstallPrompt){
+    btn.textContent='Download App';
+    btn.className='ib-action';
+    sub.textContent='Install as app — plays offline, no app store needed';
+  } else {
+    // iOS or unsupported — show instructions link
+    btn.textContent='How to Install';
+    btn.className='ib-action';
+    sub.textContent='Add to Home Screen for the best experience';
+  }
+}
+
+function handleInstallAction(){
+  if(appInstalled||isInStandaloneMode()){
+    // Already installed — try to open in standalone (reload as PWA)
+    window.location.href=window.location.href;
+    return;
+  }
+  if(deferredInstallPrompt){
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.then(r=>{
+      if(r.outcome==='accepted'){appInstalled=true;}
+      deferredInstallPrompt=null;
+      updateBanner();
+    });
+  } else {
+    // iOS — show instructions alert
+    alert('To install on iPhone/iPad:\n\n1. Tap the Share button (□↑) in Safari\n2. Scroll down and tap "Add to Home Screen"\n3. Tap "Add" — done!');
+  }
+}
+
+function dismissBanner(){
+  localStorage.setItem(LS_BANNER,'1');
+  document.getElementById('install-banner').classList.add('hidden');
+  setAvailH();
+}
+
+// ── Game Logic ──
+function setLang(btn){document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');lang=btn.dataset.lang;if(gameActive||document.getElementById('cardGrid').innerHTML!=='')startGame();}
+function setDiff(btn){document.querySelectorAll('.diff-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');diff=btn.dataset.diff;if(gameActive||document.getElementById('cardGrid').innerHTML!=='')startGame();}
+
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function buildCards(){
+  const n=DIFFS[diff],ld=LANGS[lang],pairs=[];
+  for(let i=0;i<n;i++){
+    pairs.push({id:i,type:'number',display:String(i+1),lang:'EN'});
+    pairs.push({id:i,type:'word',display:ld.words[i],lang:ld.name});
+  }
+  return shuffle(pairs);
+}
+
+function startGame(){
+  document.getElementById('overlay').classList.add('hidden');
+  document.getElementById('resetBtn').style.display='';
+  document.getElementById('lbBtn').style.display='';
+  cards=buildCards();flipped=[];matched=0;moves=0;score=0;streak=0;
+  canFlip=true;gameActive=true;scoreSaved=false;lastScore=null;
+  totalPairs=DIFFS[diff];totalTime=TIMES[diff];timeLeft=totalTime;
+  updateStats();renderGrid();startTimer();
+}
+
+function resetGame(){
+  clearInterval(timer);gameActive=false;
+  showStartOverlay();
+}
+
+function showStartOverlay(){showAdNext=false;
+  document.getElementById('ov-emoji').textContent='🧠';
+  document.getElementById('ov-title').textContent='NumoLingo';
+  document.getElementById('ov-sub').textContent='Match numbers to their names across languages. Pick a language & difficulty, then start!';
+  document.getElementById('ov-stats').style.display='none';
+  document.getElementById('save-section').style.display='none';
+  document.getElementById('lb-section').style.display='none';
+  document.getElementById('ov-btn').textContent='▶ Start Game';
+  document.getElementById('timerText').textContent='–';
+  document.getElementById('timerArc').style.strokeDashoffset='0';
+  document.getElementById('timerArc').style.stroke='var(--accent3)';
+  document.getElementById('progressFill').style.width='0%';
+  document.getElementById('overlay').classList.remove('hidden');
+  document.getElementById('cardGrid').innerHTML='';
+  updateStats();
+}
+
+function renderGrid(){
+  const grid=document.getElementById('cardGrid');grid.innerHTML='';
+  grid.className='card-grid grid-'+diff;
+  cards.forEach((c,idx)=>{
+    const el=document.createElement('div');
+    el.className='card';el.dataset.idx=idx;
+    el.innerHTML=`<div class="card-inner">
+      <div class="card-face card-back-face">
+        <div class="card-dot"></div>
+        <div class="card-dot" style="opacity:.4"></div>
+        <div class="card-dot" style="opacity:.15"></div>
+      </div>
+      <div class="card-face card-front-face">
+        ${c.type==='number'
+          ?`<div class="card-number">${c.display}</div>`
+          :`<div class="card-word">${c.display}</div><div class="card-lang-tag">${c.lang}</div>`}
+      </div>
+    </div>`;
+    el.addEventListener('click',()=>flipCard(idx));
+    grid.appendChild(el);
+  });
+}
+
+function flipCard(idx){
+  if(!canFlip||!gameActive)return;
+  const el=cardEl(idx);
+  if(el.classList.contains('flipped')||el.classList.contains('matched'))return;
+  if(flipped.length>=2)return;
+  el.classList.add('flipped');flipped.push(idx);
+  if(flipped.length===2){
+    moves++;canFlip=false;
+    const[a,b]=flipped;
+    if(cards[a].id===cards[b].id&&cards[a].type!==cards[b].type){
+      streak++;score+=100+(streak>1?streak*10:0);matched++;
+      setTimeout(()=>{
+        cardEl(a).classList.add('matched');cardEl(b).classList.add('matched');
+        flipped=[];canFlip=true;updateStats();
+        if(matched===totalPairs)endGame(true);
+      },500);
+    }else{
+      streak=0;score=Math.max(0,score-10);
+      setTimeout(()=>{
+        cardEl(a).classList.add('wrong');cardEl(b).classList.add('wrong');
+        setTimeout(()=>{
+          cardEl(a).classList.remove('flipped','wrong');
+          cardEl(b).classList.remove('flipped','wrong');
+          flipped=[];canFlip=true;updateStats();
+        },400);
+      },300);
+    }
+    updateStats();
+  }
+}
+
+function cardEl(idx){return document.querySelector(`.card[data-idx="${idx}"]`);}
+
+function updateStats(){
+  document.getElementById('scoreVal').textContent=score;
+  document.getElementById('movesVal').textContent=moves;
+  document.getElementById('matchesVal').textContent=`${matched}/${totalPairs}`;
+  document.getElementById('streakVal').textContent=streak>0?`${streak}🔥`:'0';
+  document.getElementById('progressFill').style.width=(totalPairs>0?(matched/totalPairs)*100:0)+'%';
+}
+
+function startTimer(){
+  clearInterval(timer);updateTimerDisplay();
+  timer=setInterval(()=>{timeLeft--;updateTimerDisplay();if(timeLeft<=0){clearInterval(timer);endGame(false);}},1000);
+}
+
+function updateTimerDisplay(){
+  const arc=document.getElementById('timerArc'),txt=document.getElementById('timerText');
+  const pct=timeLeft/totalTime;
+  arc.style.strokeDashoffset=94.2*(1-pct);
+  arc.style.stroke=pct>0.5?'var(--accent3)':pct>0.25?'#f59e0b':'#ef4444';
+  txt.textContent=timeLeft;
+}
+
+function endGame(won){
+  clearInterval(timer);gameActive=false;
+  const timeTaken=totalTime-timeLeft;
+  lastScore={score,moves,timeTaken,lang,diff,langName:LANGS[lang].name,flag:LANGS[lang].flag,won,date:Date.now()};
+  document.getElementById('ov-emoji').textContent=won?'🎉':'⏱️';
+  document.getElementById('ov-title').textContent=won?'You matched them all!':'Time\'s up!';
+  document.getElementById('ov-sub').textContent=won
+    ?`Nice work! All ${totalPairs} pairs in ${timeTaken}s.`
+    :`You got ${matched} of ${totalPairs}. Keep going!`;
+  const st=document.getElementById('ov-stats');
+  st.style.display='flex';
+  st.innerHTML=`
+    <div class="ov-stat"><div class="ov-stat-v">${score}</div><div class="ov-stat-l">Score</div></div>
+    <div class="ov-stat"><div class="ov-stat-v">${moves}</div><div class="ov-stat-l">Moves</div></div>
+    <div class="ov-stat"><div class="ov-stat-v">${timeTaken}s</div><div class="ov-stat-l">Time</div></div>
+  `;
+  document.getElementById('save-section').style.display=won?'':'none';
+  document.getElementById('nameInput').value='';
+  document.getElementById('saveBtn').textContent='Save score';
+  document.getElementById('saveBtn').disabled=false;
+  scoreSaved=false;
+  renderLeaderboard();
+  document.getElementById('lb-section').style.display='';
+  document.getElementById('ov-btn').textContent='↺ Play Again';
+  document.getElementById('overlay').classList.remove('hidden');
+  showAdNext=true;
+}
+
+// ── Leaderboard ──
+const LS_SCORES='numolingo_scores';
+function loadScores(){
+  try{const v=JSON.parse(localStorage.getItem(LS_SCORES)||'[]');return Array.isArray(v)?v:[];}catch{return[];}
+}
+function storeScores(list){
+  try{localStorage.setItem(LS_SCORES,JSON.stringify(list));return true;}catch{return false;}
+}
+function escHtml(t){return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+async function saveScore(){
+  const name=document.getElementById('nameInput').value.trim();
+  if(!name||scoreSaved||!lastScore)return;
+  const btn=document.getElementById('saveBtn');
+  const entry={
+    name:name.slice(0,16),
+    score:lastScore.score,
+    moves:lastScore.moves,
+    time_taken:lastScore.timeTaken,
+    lang:lastScore.lang,
+    lang_name:lastScore.langName,
+    flag:lastScore.flag,
+    diff:lastScore.diff,
+    date:Date.now(),
+  };
+  const all=loadScores();
+  all.push(entry);
+  // keep the top 10 per language so storage stays small
+  const keep=[];
+  Object.keys(LANGS).forEach(l=>{
+    all.filter(e=>e.lang===l).sort((a,b)=>b.score-a.score||a.time_taken-b.time_taken).slice(0,10).forEach(e=>keep.push(e));
+  });
+  if(storeScores(keep)){
+    scoreSaved=true;
+    lastScore.savedAt=entry.date;
+    btn.textContent='Saved!';btn.disabled=true;
+    await renderLeaderboard();
+  } else {
+    btn.textContent='Could not save';btn.disabled=false;
+  }
+}
+
+async function renderLeaderboard(){
+  const container=document.getElementById('lb-rows');
+  document.getElementById('lb-title').textContent=`Your Top 10 — ${LANGS[lang].flag} ${LANGS[lang].name}`;
+  const rows=loadScores().filter(e=>e.lang===lang).sort((a,b)=>b.score-a.score||a.time_taken-b.time_taken).slice(0,10);
+  if(!rows.length){container.innerHTML='<div class="lb-empty">No scores yet. Win a game to save your first!</div>';return;}
+  container.innerHTML=rows.map((e,i)=>{
+    const isNew=scoreSaved&&lastScore&&e.date===lastScore.savedAt;
+    return`<div class="lb-row${isNew?' highlight':''}">
+      <div class="lb-rank">${RANKS[i]||i+1}</div>
+      <div class="lb-name">${escHtml(e.name)}</div>
+      <div class="lb-meta">${escHtml(e.diff)} · ${Number(e.time_taken)||0}s</div>
+      <div class="lb-score">${Number(e.score)||0}</div>
+    </div>`;
+  }).join('')+'<div class="lb-empty" style="padding:6px 0 0">Scores are saved on this device.</div>';
+}
+
+function openLeaderboard(){
+  document.getElementById('ov-emoji').textContent='🏆';
+  document.getElementById('ov-title').textContent='Leaderboard';
+  document.getElementById('ov-sub').textContent=`Your top 10 scores for ${LANGS[lang].flag} ${LANGS[lang].name} on this device.`;
+  document.getElementById('ov-stats').style.display='none';
+  document.getElementById('save-section').style.display='none';
+  renderLeaderboard();
+  document.getElementById('lb-section').style.display='';
+  document.getElementById('ov-btn').textContent='▶ New Game';
+  document.getElementById('overlay').classList.remove('hidden');
+}
+
+// ── Ad ──
+const AD_URL='https://amzn.to/3VGCGdI';
+let adTimer=null,showAdNext=false;
+
+function handleOvBtn(){
+  if(showAdNext){
+    showAdNext=false;
+    showAd(startGame);
+  } else {
+    startGame();
+  }
+}
+
+function showAd(callback){
+  const overlay=document.getElementById('ad-overlay');
+  const badge=document.getElementById('ad-countdown');
+  let secs=5;
+  badge.textContent=secs;
+  overlay.classList.remove('hidden');
+  clearInterval(adTimer);
+  adTimer=setInterval(()=>{
+    secs--;
+    badge.textContent=secs;
+    if(secs<=0){
+      clearInterval(adTimer);
+      overlay.classList.add('hidden');
+      callback();
+    }
+  },1000);
+}
+
+function adClick(){
+  clearInterval(adTimer);
+  document.getElementById('ad-overlay').classList.add('hidden');
+  window.open(AD_URL,'_blank','noopener,noreferrer');
+  startGame();
+}
+
+// ── Init ──
+updateBanner();
+setAvailH();
+window.addEventListener('resize', setAvailH);
+
+function setAvailH(){
+  const banner = document.getElementById('install-banner');
+  const bannerH = banner.classList.contains('hidden') ? 0 : banner.offsetHeight;
+  const headerH = document.querySelector('.header').offsetHeight;
+  const progressH = document.querySelector('.progress-bar').offsetHeight;
+  const statsH = document.querySelector('.stats-bar').offsetHeight;
+  const controlsH = document.querySelector('.controls').offsetHeight;
+  const footerH = document.querySelector('.footer').offsetHeight;
+  const chrome = bannerH + headerH + progressH + statsH + controlsH + footerH + 20;
+  document.documentElement.style.setProperty('--avail-h', `calc(100dvh - ${chrome}px)`);
+}
+
+// ── Service Worker ──
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+
+</script>
+</body>
+</html>

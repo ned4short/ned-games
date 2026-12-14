@@ -1,0 +1,28 @@
+{
+  "name": "NumoLingo — Number Memory Game",
+  "short_name": "NumoLingo",
+  "description": "Match numbers to their names in 6 languages. A free multilingual memory game by NED Worldwide.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0a0f",
+  "theme_color": "#0a0a0f",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [],
+  "categories": ["games", "education"],
+  "lang": "en"
+}
