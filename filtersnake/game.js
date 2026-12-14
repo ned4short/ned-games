@@ -5,7 +5,7 @@
   var COLS = 15, ROWS = 15, CELL = 24, TOP = 30;   // logical board: 360 x 390
   var W = COLS * CELL, H = ROWS * CELL + TOP;
   var PX = 2.4;                                     // one LCD "pixel" (9x9 per cell)
-  var SPEEDS = [{ name: "SLOW", ms: 150, mult: 1 }, { name: "NORMAL", ms: 110, mult: 2 }, { name: "FAST", ms: 78, mult: 3 }];
+  var SPEEDS = [{ name: "SLOW", ms: 260, mult: 1 }, { name: "NORMAL", ms: 190, mult: 2 }, { name: "FAST", ms: 135, mult: 3 }];
   var LCD_BG = "#c7d3a0", LCD_GHOST = "#c0cc97", LCD_INK = "#2b3a1f";
   var BEST_KEY = "ng_filtersnake_best", MUTE_KEY = "ng_muted", OPT_KEY = "ng_filtersnake_opts";
 
