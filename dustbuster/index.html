@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script async src="https://nedtraffic.replit.app/api/tracker.js" data-site="a083da2c-3864-4326-9551-e8ba31e98a28"></script>
+  <title>Dust Buster – Free Tap Arcade Game | Ned Games</title>
+  <meta name="description" content="Play Dust Buster free in your browser. Tap the dust bunnies, pollen, pet hair and smoke before they reach the AC vent. A fast reflex arcade game for phones and computers. No download, no sign-up.">
+  <link rel="canonical" href="https://games.nedwebservices.com/dustbuster/">
+  <meta name="theme-color" content="#0f1130">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ned Games">
+  <meta property="og:title" content="Dust Buster – Free Tap Arcade Game">
+  <meta property="og:description" content="Dust bunnies, pollen and pet hair are heading for the AC vent. Tap them before they get through. How long can you keep the air clean?">
+  <meta property="og:url" content="https://games.nedwebservices.com/dustbuster/">
+  <meta property="og:image" content="https://games.nedwebservices.com/dustbuster/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dust Buster – Free Tap Arcade Game">
+  <meta name="twitter:description" content="Dust bunnies, pollen and pet hair are heading for the AC vent. Tap them before they get through.">
+  <meta name="twitter:image" content="https://games.nedwebservices.com/dustbuster/og-image.png">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&family=VT323&display=swap">
+  <link rel="stylesheet" href="style.css?v=1">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"VideoGame","name":"Dust Buster","url":"https://games.nedwebservices.com/dustbuster/","description":"Free tap arcade game. Tap the dust bunnies, pollen, pet hair and smoke before they reach the AC vent.","genre":["Arcade","Reflex"],"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","image":"https://games.nedwebservices.com/dustbuster/og-image.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Ned Games","url":"https://games.nedwebservices.com/"}}
+  </script>
+</head>
+<body>
+  <header class="site-header wrap">
+    <p class="kicker"><a href="/">« NED GAMES</a> · ARCADE</p>
+    <h1>DUST BUSTER</h1>
+    <p class="tagline">Tap the dust before it gets into the AC vent.</p>
+  </header>
+
+  <main class="wrap">
+    <section class="game" aria-label="Game">
+      <div class="hud" role="group" aria-label="Score">
+        <span class="stat">SCORE<b id="score">0</b></span>
+        <span class="stat">BEST<b id="best">0</b></span>
+        <span class="stat">LIVES<span class="lives" id="lives" aria-label="3 lives">♥♥♥</span></span>
+      </div>
+
+      <div class="stage" id="stage">
+        <canvas id="canvas" aria-label="Dust Buster play area. Tap the dust before it reaches the vent at the bottom."></canvas>
+
+        <div class="overlay" id="startOverlay">
+          <h2>READY?</h2>
+          <p>Dust is drifting toward the vent. Tap it before it gets through.</p>
+          <ul class="legend">
+            <li>🟤 Dust bunny</li>
+            <li>🟡 Pollen</li>
+            <li>〰️ Pet hair</li>
+            <li>☁️ Smoke · 2 taps</li>
+            <li>✨ Fresh filter · clears all</li>
+            <li>🦋 Butterfly · don't tap!</li>
+          </ul>
+          <button class="btn primary" id="startBtn" type="button">▶ START</button>
+        </div>
+
+        <div class="overlay" id="pauseOverlay" hidden>
+          <h2>PAUSED</h2>
+          <button class="btn primary" id="resumeBtn" type="button">▶ RESUME</button>
+        </div>
+
+        <div class="overlay" id="overOverlay" hidden>
+          <h2>GAME OVER</h2>
+          <div class="big-score" id="finalScore">0</div>
+          <div class="best-line" id="bestLine">BEST: 0</div>
+          <p class="filter-msg">Your filter catches this stuff 24/7. Time for a fresh one? <a href="https://www.nedairfilters.com" target="_blank" rel="noopener">Get AC filters ↗</a></p>
+          <button class="btn primary" id="againBtn" type="button">↻ PLAY AGAIN</button>
+        </div>
+      </div>
+
+      <div class="controls" role="toolbar" aria-label="Game controls">
+        <button class="btn" id="pauseBtn" type="button">❚❚ Pause</button>
+        <button class="btn" id="soundBtn" type="button" aria-pressed="false">🔇 Sound off</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+
+      <div class="site-buttons" role="group" aria-label="More">
+        <a class="btn" href="https://www.nedairfilters.com/games">🎮 Ned Games</a>
+        <a class="btn" href="https://www.nedairfilters.com/product/tipsanddonations/61">❤️ Donate</a>
+        <button class="btn" id="shareBtn" type="button">↗ Share</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p><a href="how-to-play.html">How to play</a> · <a href="about.html">About</a> · <a href="/privacy.html">Privacy</a> · <a href="/">All games</a></p>
+    <p>© 2026 Ned Games</p>
+  </footer>
+  <div data-ned-ads></div>
+  <script async src="https://ads.nedwebservices.com/widget.js"></script>
+
+  <script src="game.js?v=1"></script>
+</body>
+</html>
