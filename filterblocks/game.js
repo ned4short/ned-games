@@ -168,8 +168,8 @@
     for (var r = Math.max(0, y); r < y + h; r++) for (var c = x; c < x + w; c++) if (grid[r][c]) return true;
     return false;
   }
-  // Time (ms) for a filter to fall one row at each level; level 10 and up stay at 100 ms.
-  var LEVEL_MS = [600, 500, 400, 300, 250, 200, 150, 130, 110, 100];
+  // Time (ms) for a filter to fall one row at each level; level 12 and up stay at 80 ms.
+  var LEVEL_MS = [600, 500, 400, 300, 250, 200, 150, 130, 110, 100, 90, 80];
   function gravityMs() { return LEVEL_MS[Math.min(level, LEVEL_MS.length) - 1]; }
 
   function updateHud() {
