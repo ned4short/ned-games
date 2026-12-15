@@ -168,7 +168,9 @@
     for (var r = Math.max(0, y); r < y + h; r++) for (var c = x; c < x + w; c++) if (grid[r][c]) return true;
     return false;
   }
-  function gravityMs() { return Math.max(70, Math.round(800 * Math.pow(0.84, level - 1))); }
+  // Time (ms) for a filter to fall one row at each level; level 10 and up stay at 100 ms.
+  var LEVEL_MS = [600, 500, 400, 300, 250, 200, 150, 130, 110, 100];
+  function gravityMs() { return LEVEL_MS[Math.min(level, LEVEL_MS.length) - 1]; }
 
   function updateHud() {
     el.score.textContent = score; el.lines.textContent = lines; el.level.textContent = level; el.best.textContent = best;
