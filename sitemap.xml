@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://games.nedwebservices.com/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://games.nedwebservices.com/privacy.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://games.nedwebservices.com/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://games.nedwebservices.com/privacy.html</loc><lastmod>2026-12-16</lastmod></url>
   <url><loc>https://games.nedwebservices.com/dustbuster/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://games.nedwebservices.com/dustbuster/how-to-play.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://games.nedwebservices.com/dustbuster/about.html</loc><lastmod>2026-12-13</lastmod></url>
@@ -20,4 +20,7 @@
   <url><loc>https://games.nedwebservices.com/filterblocks/</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://games.nedwebservices.com/filterblocks/how-to-play.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://games.nedwebservices.com/filterblocks/about.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://games.nedwebservices.com/watersort/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://games.nedwebservices.com/watersort/about</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://games.nedwebservices.com/watersort/privacy</loc><lastmod>2026-12-16</lastmod></url>
 </urlset>
