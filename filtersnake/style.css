@@ -118,3 +118,11 @@ h2 { font-family: var(--pixel); font-weight: 400; font-size: 32px; line-height: 
   .touch-only { display: inline; }
   .stage { width: min(94vw, 440px, calc((100svh - 400px) * 0.923)); }
 }
+
+/* 3-2-1 countdown */
+.overlay.countdown { background: rgba(9,11,34,.72); }
+.count-num { font-family: var(--pixel); font-size: 120px; line-height: 1; color: var(--yellow); text-shadow: 4px 4px 0 var(--pink); animation: countPop .9s ease-out; }
+.overlay .filter-msg.tip { max-width: 19em; line-height: 1.35; }
+.overlay .filter-msg.tip strong { font-family: var(--pixel); font-size: 20px; letter-spacing: 1px; color: var(--mint); font-weight: 400; }
+@keyframes countPop { from { transform: scale(1.5); opacity: .3; } 30% { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .count-num { animation: none; } }

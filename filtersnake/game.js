@@ -14,6 +14,7 @@
   var el = {
     score: $("score"), length: $("length"), best: $("best"), status: $("status"),
     start: $("startOverlay"), pause: $("pauseOverlay"), over: $("overOverlay"),
+    count: $("countOverlay"), countNum: $("countNum"), countTip: $("countTip"),
     finalScore: $("finalScore"), bestLine: $("bestLine"), pauseBtn: $("pauseBtn"), soundBtn: $("soundBtn")
   };
 
@@ -43,6 +44,8 @@
     eat: function () { beep(1320, 0.05); },
     bonus: function () { beep(1568, 0.06); setTimeout(function () { beep(2093, 0.08); }, 70); },
     bonusShow: function () { beep(988, 0.04, 0.03); },
+    tick: function () { beep(880, 0.08, 0.04); },
+    go: function () { beep(1760, 0.14, 0.05); },
     die: function () { beep(330, 0.15, 0.07); setTimeout(function () { beep(220, 0.3, 0.07); }, 160); }
   };
   function renderSound() { el.soundBtn.textContent = muted ? "🔇 Sound off" : "🔊 Sound on"; el.soundBtn.setAttribute("aria-pressed", String(!muted)); }
@@ -151,7 +154,7 @@
   window.addEventListener("resize", resize);
 
   // ---------- state ----------
-  var state = "ready"; // ready | playing | paused | over
+  var state = "ready"; // ready | countdown | playing | paused | over
   var snake, dir, queue, grow, food, foodAnim, bonus, eatenCount, score, acc, tickCount, mouth, flash;
   var DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
   var OPP = { up: "down", down: "up", left: "right", right: "left" };
@@ -194,7 +197,7 @@
     "8": "up", "2": "down", "4": "left", "6": "right" };
   document.addEventListener("keydown", function (e) {
     var t = e.target; if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA")) return;
-    if (KEYMAP[e.key] && (state === "playing" || state === "paused")) { e.preventDefault(); steer(KEYMAP[e.key]); return; }
+    if (KEYMAP[e.key] && (state === "playing" || state === "paused" || state === "countdown")) { e.preventDefault(); steer(KEYMAP[e.key]); return; }
     if ((e.key === " " || e.key === "Enter") && (state === "ready" || state === "over") && document.activeElement === document.body) { e.preventDefault(); start(); return; }
     if (e.key === "p" || e.key === "P" || e.key === "Escape" || (e.key === " " && state !== "ready" && state !== "over")) {
       e.preventDefault(); state === "paused" ? resume() : pause();
@@ -291,13 +294,42 @@
     el.over.querySelector("h2").textContent = "SPOTLESS!";
   }
 
+  // Filter tips shown during the 3-2-1 countdown (one per game, in rotation).
+  var TIPS = [
+    "A filter traps dust every minute your AC runs. Once it clogs, your system works harder.",
+    "Change your AC filter every 1 to 3 months. Sooner with pets or allergies.",
+    "A dusty filter cuts airflow, raises your power bill and wears out your AC.",
+    "Pet hair and pollen clog filters fast. Check yours every month.",
+    "Hold your filter up to a light. If you can't see through it, it's time to swap it.",
+    "A clean filter means cleaner air and a longer life for your AC."
+  ];
+  var tipIndex = Math.floor(Math.random() * TIPS.length);
+  var countLeft = 0, countShown = 0;
+
   function start() {
-    reset(); state = "playing";
+    reset(); state = "countdown";
     el.start.hidden = true; el.over.hidden = true; el.pause.hidden = true;
-    el.pauseBtn.disabled = false; el.pauseBtn.textContent = "❚❚ Pause";
-    say(SPEEDS[opts.speed].name.charAt(0) + SPEEDS[opts.speed].name.slice(1).toLowerCase() + " speed, walls " + (opts.walls ? "on" : "off") + ". Go eat some dust!");
+    el.pauseBtn.disabled = true; el.pauseBtn.textContent = "❚❚ Pause";
+    el.countTip.textContent = TIPS[tipIndex]; tipIndex = (tipIndex + 1) % TIPS.length;
+    countLeft = 3; countShown = 3; showCount(3); el.count.hidden = false;
+    sfx.tick(); say("Get ready. 3");
     last = performance.now();
     canvas.focus && canvas.focus();
+  }
+  function showCount(n) {
+    el.countNum.textContent = String(n);
+    el.countNum.style.animation = "none"; void el.countNum.offsetWidth; el.countNum.style.animation = "";
+  }
+  function countdownStep(dt) {
+    countLeft -= dt;
+    var n = Math.ceil(countLeft);
+    if (n !== countShown && n > 0) { countShown = n; showCount(n); sfx.tick(); say(String(n)); }
+    if (countLeft <= 0) go();
+  }
+  function go() {
+    el.count.hidden = true; state = "playing"; acc = 0;
+    el.pauseBtn.disabled = false; sfx.go();
+    say(SPEEDS[opts.speed].name.charAt(0) + SPEEDS[opts.speed].name.slice(1).toLowerCase() + " speed, walls " + (opts.walls ? "on" : "off") + ". Go eat some dust!");
   }
   function pause() { if (state !== "playing") return; state = "paused"; el.pause.hidden = false; el.pauseBtn.textContent = "▶ Resume"; say("Paused."); }
   function resume() { if (state !== "paused") return; state = "playing"; el.pause.hidden = true; el.pauseBtn.textContent = "❚❚ Pause"; say(""); last = performance.now(); }
@@ -379,6 +411,7 @@
   var last = performance.now();
   function frame(now) {
     var dt = Math.min(0.1, (now - last) / 1000); last = now; clock += dt;
+    if (state === "countdown" && !held) countdownStep(dt);
     if (state === "playing" && !held) {
       acc += dt * 1000;
       var step = SPEEDS[opts.speed].ms;
@@ -393,7 +426,7 @@
     tick: function () { if (state === "playing") tick(); draw(); }, steer: steer,
     setSnake: function (arr, d) { snake = arr.map(function (p) { return { x: p[0], y: p[1], full: !!p[2] }; }); dir = d; queue = []; },
     setFood: function (x, y) { food = { x: x, y: y }; }, bonus: function (x, y) { bonus = { x: x, y: y, life: 30 }; },
-    hold: function () { held = true; }
+    hold: function () { held = true; }, skipCount: function () { if (state === "countdown") go(); }
   };
 
   reset();

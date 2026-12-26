@@ -67,6 +67,11 @@
           <button class="btn primary" id="startBtn" type="button">▶ START</button>
         </div>
 
+        <div class="overlay countdown" id="countOverlay" hidden>
+          <div class="count-num" id="countNum" aria-hidden="true">3</div>
+          <p class="filter-msg tip"><strong>FILTER TIP</strong><br><span id="countTip"></span></p>
+        </div>
+
         <div class="overlay" id="pauseOverlay" hidden>
           <h2>PAUSED</h2>
           <button class="btn primary" id="resumeBtn" type="button">▶ RESUME</button>
@@ -76,7 +81,7 @@
           <h2>CLOGGED!</h2>
           <div class="big-score" id="finalScore">0</div>
           <div class="best-line" id="bestLine">BEST: 0</div>
-          <p class="filter-msg">Even the hungriest filter fills up. Swap yours every 1 to 3 months. <a href="https://www.nedairfilters.com" target="_blank" rel="noopener">Get AC filters ↗</a></p>
+          <p class="filter-msg">Even the hungriest filter fills up. Swap yours every 1 to 3 months. <a href="https://www.nedairfilters.com/product/pleated-air-filters/68" target="_blank" rel="noopener">Get AC filters ↗</a></p>
           <div class="controls">
             <button class="btn primary" id="againBtn" type="button">↻ PLAY AGAIN</button>
             <button class="btn" id="menuBtn" type="button">☰ OPTIONS</button>
@@ -113,6 +118,6 @@
   <div data-ned-ads></div>
   <script async src="https://ads.nedwebservices.com/widget.js"></script>
 
-  <script src="game.js?v=3"></script>
+  <script src="game.js?v=4"></script>
 </body>
 </html>
