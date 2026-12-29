@@ -34,7 +34,6 @@ Error generating stack: `+l.message+`
     <\/script>
 
     <!-- Ned Traffic tracker -->
-    <script async src="https://nedtraffic.replit.app/api/tracker.js" data-site="9524181e-0948-4aa5-8a98-e8ea59b90abf"><\/script>
     <script async src="https://ned4short.com/nedtraffic/api/tracker.js" data-site="9524181e-0948-4aa5-8a98-e8ea59b90abf"><\/script>
 
     <!-- Open Graph (Facebook, iMessage, Discord, LinkedIn) -->

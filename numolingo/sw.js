@@ -1,4 +1,4 @@
-const CACHE = 'numo-lingo-gh-v2';
+const CACHE = 'numo-lingo-gh-v3';
 const ASSETS = [
   './',
   'index.html',
