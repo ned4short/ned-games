@@ -1,4 +1,4 @@
-const CACHE = 'numo-lingo-gh-v3';
+const CACHE = 'numo-lingo-gh-v4';
 const ASSETS = [
   './',
   'index.html',
@@ -8,7 +8,6 @@ const ASSETS = [
   'manifest.json',
   'icons/icon-192.png',
   'icons/icon-512.png',
-  'ad-levoit.jpg'
 ];
 
 self.addEventListener('install', e => {
